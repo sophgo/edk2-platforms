@@ -10,6 +10,13 @@
 
 #include "SG2044AcpiHeader.h"
 
+/*
+ * There is no BMC on this board; the OS owns the SoC devices.
+ */
+#define SG2044_SOC_DEV_STA   0x0F
+#define SG2044_PWRB_STA      0x00
+#define SG2044_GED_STA       0x00
+
 DefinitionBlock ("DsdtTable.aml", "DSDT", 2, "SOPHGO", "2044    ",
                  EFI_ACPI_RISCV_OEM_REVISION) {
   include ("../../Common/Cpu.asl")
@@ -44,7 +51,7 @@ DefinitionBlock ("DsdtTable.aml", "DSDT", 2, "SOPHGO", "2044    ",
       }
       Method (_STA)
       {
-        Return (0xF)
+        Return (SG2044_SOC_DEV_STA)
       }
       Method (_FIF, 0, NotSerialized)
       {
@@ -148,7 +155,7 @@ DefinitionBlock ("DsdtTable.aml", "DSDT", 2, "SOPHGO", "2044    ",
       }
       Method (_STA)
       {
-        Return (0xF)
+        Return (SG2044_SOC_DEV_STA)
       }
       Method (_FIF, 0, NotSerialized)
       {
@@ -250,7 +257,7 @@ DefinitionBlock ("DsdtTable.aml", "DSDT", 2, "SOPHGO", "2044    ",
       }
       Method (_STA)
       {
-        Return (0xF)
+        Return (SG2044_SOC_DEV_STA)
       }
       Method (_TMP, 0, Serialized)
       {
@@ -311,7 +318,7 @@ DefinitionBlock ("DsdtTable.aml", "DSDT", 2, "SOPHGO", "2044    ",
       }
       Method (_STA)
       {
-        Return (0xF)
+        Return (SG2044_SOC_DEV_STA)
       }
       Method (_TMP, 0, Serialized)
       {

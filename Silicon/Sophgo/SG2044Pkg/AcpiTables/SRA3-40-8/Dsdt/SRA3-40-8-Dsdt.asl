@@ -10,6 +10,14 @@
 
 #include "SG2044AcpiHeader.h"
 
+/*
+ * The BMC owns the SoC fans, thermal zones, GMAC and GPIO on this
+ * board; only the power button and GED are exposed to the OS.
+ */
+#define SG2044_SOC_DEV_STA   0x00
+#define SG2044_PWRB_STA      0x0B
+#define SG2044_GED_STA       0x0F
+
 DefinitionBlock ("DsdtTable.aml", "DSDT", 2, "SOPHGO", "2044    ",
                  EFI_ACPI_RISCV_OEM_REVISION) {
   include ("../../Common/Cpu.asl")
@@ -44,7 +52,7 @@ DefinitionBlock ("DsdtTable.aml", "DSDT", 2, "SOPHGO", "2044    ",
       }
       Method (_STA)
       {
-        Return (0xF)
+        Return (SG2044_SOC_DEV_STA)
       }
       Method (_FIF, 0, NotSerialized)
       {
@@ -148,7 +156,7 @@ DefinitionBlock ("DsdtTable.aml", "DSDT", 2, "SOPHGO", "2044    ",
       }
       Method (_STA)
       {
-        Return (0xF)
+        Return (SG2044_SOC_DEV_STA)
       }
       Method (_FIF, 0, NotSerialized)
       {
@@ -250,7 +258,7 @@ DefinitionBlock ("DsdtTable.aml", "DSDT", 2, "SOPHGO", "2044    ",
       }
       Method (_STA)
       {
-        Return (0xF)
+        Return (SG2044_SOC_DEV_STA)
       }
       Method (_TMP, 0, Serialized)
       {
@@ -311,7 +319,7 @@ DefinitionBlock ("DsdtTable.aml", "DSDT", 2, "SOPHGO", "2044    ",
       }
       Method (_STA)
       {
-        Return (0xF)
+        Return (SG2044_SOC_DEV_STA)
       }
       Method (_TMP, 0, Serialized)
       {

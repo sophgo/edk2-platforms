@@ -16,7 +16,7 @@ Scope(_SB)
     Name (_CCA, 0)
     Method (_STA)
     {
-      Return (0xF)
+      Return (SG2044_SOC_DEV_STA)
     }
 
     /** Clock Divider Control Register of Divider for clk_tx_eth0

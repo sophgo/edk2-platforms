@@ -14,7 +14,7 @@ Scope(_SB)
     Name (_HID, EISAID("PNP0C0C"))
     Name (_UID, Zero)
     Method (_STA, 0x0, NotSerialized) {
-      Return (0x0B)
+      Return (SG2044_PWRB_STA)
     }
   }
 
@@ -23,7 +23,7 @@ Scope(_SB)
     Name (_HID, "ACPI0013")
     Name (_UID, Zero)
     Method(_STA) {
-      Return (0xF)
+      Return (SG2044_GED_STA)
     }
 
     Name (_CRS, ResourceTemplate () {

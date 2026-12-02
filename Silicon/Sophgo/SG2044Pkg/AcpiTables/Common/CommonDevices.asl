@@ -225,7 +225,7 @@ Scope(_SB)
     Name(_UID, 0)
 
     Method(_STA) {
-      Return (0xF)
+      Return (SG2044_SOC_DEV_STA)
     }
 
     Name (_CRS, ResourceTemplate ()  {
@@ -265,7 +265,7 @@ Scope(_SB)
     Name(_UID, 1)
 
     Method(_STA) {
-      Return (0xF)
+      Return (SG2044_SOC_DEV_STA)
     }
 
     Name (_CRS, ResourceTemplate ()  {
@@ -305,7 +305,7 @@ Scope(_SB)
     Name(_UID, 2)
 
     Method(_STA) {
-      Return (0xF)
+      Return (SG2044_SOC_DEV_STA)
     }
 
     Name (_CRS, ResourceTemplate ()  {

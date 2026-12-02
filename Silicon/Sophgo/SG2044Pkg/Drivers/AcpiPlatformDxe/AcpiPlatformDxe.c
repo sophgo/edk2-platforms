@@ -14,12 +14,12 @@
 #include <Protocol/FdtClient.h>
 
 #include <Library/BaseLib.h>
+#include <Library/BaseMemoryLib.h>
 #include <Library/UefiBootServicesTableLib.h>
 #include <Library/DebugLib.h>
 #include <Library/PcdLib.h>
 #include <Library/AcpiLib.h>
 #include <Library/PrintLib.h>
-#include <Library/SmbiosInformationLib.h>
 #include <Library/UefiRuntimeServicesTableLib.h>
 
 #include <IndustryStandard/Acpi.h>
@@ -88,12 +88,6 @@ typedef struct {
   UINT64  Length;
 } QWORD_ADDRESS_SPACE_DESCRIPTOR;
 #pragma pack()
-
-typedef struct {
-  CHAR8   *Path;
-  UINT8   ServerStatus;
-  UINT8   NonServerStatus;
-} DEVICE_STATUS_MAP;
 
 /**
   Locate the first instance of a protocol.  If the protocol requested is an
@@ -695,60 +689,6 @@ AcpiPatchTpu (
 }
 
 /**
-  Update device status in ACPI DSDT table based on product type.
-
-  @param[in]  AcpiSdtProtocol  Pointer to ACPI SDT protocol
-  @param[in]  TableHandle      Handle to ACPI table
-**/
-STATIC
-VOID
-AcpiPatchDeviceStatus (
-  IN EFI_ACPI_SDT_PROTOCOL  *AcpiSdtProtocol,
-  IN EFI_ACPI_HANDLE        TableHandle
-  )
-{
-  STATIC CONST DEVICE_STATUS_MAP DeviceMap[] = {
-    // Power button device: enabled(0x0B) for server, disabled(0x00) for non-server
-    // Generic event device: enabled(0x0F) for server, disabled(0x00) for non-server
-    {"\\_SB.PWRB._STA", 0x0B, 0x00},
-    {"\\_SB.GED0._STA", 0x0F, 0x00},
-    {"\\_SB.PWRB._STA", 0x0B, 0x00},
-    {"\\_SB.GED1._STA", 0x0F, 0x00},
-
-    // Thermal and fan devices: disabled(0x00) for server, enabled(0x0F) for non-server
-    {"\\_SB.I2C1.FAN0._STA", 0x00, 0x0F},
-    {"\\_SB.I2C1.FAN1._STA", 0x00, 0x0F},
-    {"\\_SB.I2C1.TZ00._STA", 0x00, 0x0F},
-    {"\\_SB.I2C1.TZ01._STA", 0x00, 0x0F},
-
-    // Network device: disabled(0x00) for server, enabled(0x0F) for non-server
-    {"\\_SB.ETH0._STA", 0x00, 0x0F},
-
-    // GPIO devices: disabled(0x00) for server, enabled(0x0F) for non-server
-    {"\\_SB.GPI0._STA", 0x00, 0x0F},
-    {"\\_SB.GPI1._STA", 0x00, 0x0F},
-    {"\\_SB.GPI2._STA", 0x00, 0x0F}
-  };
-
-  BOOLEAN IsServer;
-  UINTN   Index;
-  UINT8   Status;
-
-  IsServer = IsServerProduct();
-
-  for (Index = 0; Index < sizeof(DeviceMap) / sizeof(DeviceMap[0]); Index++) {
-    Status = IsServer ? DeviceMap[Index].ServerStatus : DeviceMap[Index].NonServerStatus;
-
-    UpdateStatusMethodObject (AcpiSdtProtocol, TableHandle, DeviceMap[Index].Path, Status);
-
-    DEBUG ((DEBUG_INFO, "%a device %a: status = 0x%x\n",
-            Status ? "Enable" : "Disable",
-            DeviceMap[Index].Path,
-            Status));
-  }
-}
-
-/**
   Update ACPI DSDT table
 
   @return EFI_SUCCESS if ACPI DSDT table is updated successfully
@@ -798,7 +738,6 @@ UpdateAcpiDsdtTable (
     AcpiPatchCpuFromPcd (AcpiTableProtocol, TableHandle);
     AcpiPatchTpu (AcpiTableProtocol, TableHandle);
     AcpiPatchPCIeFromPcd (AcpiTableProtocol, TableHandle);
-    AcpiPatchDeviceStatus (AcpiTableProtocol, TableHandle);
 
     AcpiTableProtocol->Close (TableHandle);
     AcpiCheckSum (Table);

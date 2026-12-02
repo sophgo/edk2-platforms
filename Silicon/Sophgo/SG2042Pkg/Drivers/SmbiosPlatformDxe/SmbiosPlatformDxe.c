@@ -378,7 +378,7 @@ STATIC SMBIOS_TABLE_TYPE32  mSmbiosType32 = {
 
 STATIC CHAR8 CONST *mSmbiosType0Strings[] = {
   "SOPHGO",
-  "3.0.0",                             // patched from PcdBiosVersionString
+  "3.1.0",                             // patched from PcdBiosVersionString
   __DATE__,
   NULL
 };

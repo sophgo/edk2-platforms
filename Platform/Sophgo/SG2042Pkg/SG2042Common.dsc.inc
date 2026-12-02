@@ -388,7 +388,7 @@
   gEfiSecurityPkgTokenSpaceGuid.PcdRemovableMediaImageVerificationPolicy|0x04
 !endif
 
-  gSophgoTokenSpaceGuid.PcdBiosVersionString|L"3.0.0"
+  gSophgoTokenSpaceGuid.PcdBiosVersionString|L"3.1.0"
   gSophgoTokenSpaceGuid.PcdSmbiosBoardType|0
   gSophgoTokenSpaceGuid.PcdSmbiosHartCount|64
 

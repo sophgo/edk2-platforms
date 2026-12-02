@@ -24,7 +24,6 @@
 #include <Library/UefiLib.h>
 #include <Library/UefiRuntimeServicesTableLib.h>
 #include <Protocol/DevicePathToText.h>
-#include <Library/SmbiosInformationLib.h>
 
 #define BBS_TYPE_OS_HARDDRIVE          0xFD
 #define BBS_TYPE_MENU                  0xFE
@@ -768,12 +767,6 @@ IpmiBootEntry (
 {
   EFI_EVENT   Event;
   EFI_STATUS  Status;
-
-  if (!IsServerProduct())
-  {
-    DEBUG((DEBUG_INFO, "%a: Non-server board detected. Skipping server-specific initialization.\n", __func__));
-    return EFI_SUCCESS;
-  }
 
   Status = RestoreBootOrder ();
   if (EFI_ERROR (Status)) {

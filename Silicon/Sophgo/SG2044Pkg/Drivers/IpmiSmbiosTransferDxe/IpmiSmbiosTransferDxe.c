@@ -22,7 +22,6 @@
 #include <Library/UefiRuntimeServicesTableLib.h>
 
 #include <Protocol/IpmiBlobTransfer.h>
-#include <Library/SmbiosInformationLib.h>
 #include "IpmiSmbiosOemTransfer.h"
 
 #define SMBIOS_HASH_VARIABLE                   L"SmbiosHash"
@@ -303,13 +302,6 @@ IpmiSmbiosTransferEntry (
 {
   EFI_STATUS  Status;
   EFI_EVENT   ReadyToBootEvent;
-
-  //Is server?
-  if (!IsServerProduct())
-  {
-    DEBUG((DEBUG_INFO, "%a: Non-server board detected. Skipping server-specific initialization.\n", __func__));
-    return EFI_SUCCESS;
-  }
 
   //
   // Register ReadyToBoot event to send the SMBIOS tables once they have all been installed

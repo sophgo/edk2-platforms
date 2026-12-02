@@ -32,7 +32,6 @@
   UefiBootManagerLib
   UefiBootServicesTableLib
   UefiDriverEntryPoint
-  SmbiosInformationLib
 
 [Pcd]
   gEfiMdeModulePkgTokenSpaceGuid.PcdBootManagerMenuFile

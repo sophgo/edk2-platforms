@@ -32,7 +32,6 @@
   UefiRuntimeServicesTableLib
   UefiLib
   UefiDriverEntryPoint
-  SmbiosInformationLib
   IpmiCommandLib
 
 [Packages]

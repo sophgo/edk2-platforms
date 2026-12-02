@@ -417,12 +417,6 @@ BmcConfigEntry(
   EFI_HII_HANDLE HiiHandle;
   EFI_HII_CONFIG_ROUTING_PROTOCOL *HiiConfigRouting;
 
-  if (!IsServerProduct())
-  {
-    DEBUG((DEBUG_INFO, "%a: Non-server board detected. Skipping server-specific initialization.\n", __func__));
-    return EFI_SUCCESS;
-  }
-
   //
   // DEPEX waits for SmbiosPlatformDxe; platform Type 0/4/17 tables exist here.
   //

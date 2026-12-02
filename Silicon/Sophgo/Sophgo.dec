@@ -70,11 +70,9 @@
   gSophgoTokenSpaceGuid.PcdEfuseWriteEnableGpioPin|0x0|UINT8|0x00001018
   gSophgoTokenSpaceGuid.PcdEfuseIsGpioHighToEnableWrite|FALSE|BOOLEAN|0x00001019
   gSophgoTokenSpaceGuid.PcdSsifI2cBusNum|0x0|UINT32|0x0000101A
-  gSophgoTokenSpaceGuid.PcdServerNamePrefix|L"SR"|VOID*|0x0000101B
   gSophgoTokenSpaceGuid.PcdFdOffset|0x0|UINT64|0x0000101C
   gSophgoTokenSpaceGuid.PcdMCUI2cBus|0x0|UINT32|0x0000101D
   gSophgoTokenSpaceGuid.PcdMcuExistence|FALSE|BOOLEAN|0x00001036
-  gSophgoTokenSpaceGuid.PcdIsServerPlatform|FALSE|BOOLEAN|0x00001037
   gSophgoTokenSpaceGuid.PcdBmcConfigSupported|FALSE|BOOLEAN|0x00001038
   gSophgoTokenSpaceGuid.PcdEfiMemoryBottom|0x0|UINT64|0x0000101E
   gSophgoTokenSpaceGuid.PcdTpm2GpioBaseAddress|0x0|UINT64|0x0000101F

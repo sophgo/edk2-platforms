@@ -67,7 +67,6 @@
   gSophgoSmbiosPlatformReadyProtocolGuid       ## CONSUMES
 
 [Pcd]
-  gSophgoTokenSpaceGuid.PcdServerNamePrefix
 
 [Depex]
   gEfiHiiConfigRoutingProtocolGuid  AND

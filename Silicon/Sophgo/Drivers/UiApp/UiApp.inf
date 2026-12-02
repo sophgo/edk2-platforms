@@ -81,7 +81,6 @@
   gEfiMdeModulePkgTokenSpaceGuid.PcdSetupVideoVerticalResolution    ## CONSUMES
   gEfiMdeModulePkgTokenSpaceGuid.PcdFirmwareVersionString           ## CONSUMES
   gEfiMdeModulePkgTokenSpaceGuid.PcdTestKeyUsed                     ## CONSUMES
-  gSophgoTokenSpaceGuid.PcdServerNamePrefix                         ## CONSUMES
   gSophgoTokenSpaceGuid.PcdBmcConfigSupported                       ## CONSUMES
 
 [UserExtensions.TianoCore."ExtraFiles"]

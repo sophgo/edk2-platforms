@@ -34,10 +34,6 @@
 [Protocols]
   gEfiSmbiosProtocolGuid                         ## CONSUMES
 
-[Pcd]
-  gSophgoTokenSpaceGuid.PcdServerNamePrefix
-  gSophgoTokenSpaceGuid.PcdIsServerPlatform
-
 [Depex]
   TRUE
 

@@ -467,7 +467,6 @@
   gUefiCpuPkgTokenSpaceGuid.PcdCpuCoreCrystalClockFrequency|50000000
   gSophgoTokenSpaceGuid.PcdRtcI2cBusNum0|0
   gSophgoTokenSpaceGuid.PcdRtcI2cBusNum1|1
-  gSophgoTokenSpaceGuid.PcdServerNamePrefix|L"SR"
   gSophgoTokenSpaceGuid.PcdBmcConfigSupported|FALSE
   gSophgoTokenSpaceGuid.PcdMcuExistence|FALSE
 

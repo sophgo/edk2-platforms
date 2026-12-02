@@ -81,7 +81,6 @@
   # MCU existence / platform class / board+product identity
   #
   gSophgoTokenSpaceGuid.PcdMcuExistence|FALSE
-  gSophgoTokenSpaceGuid.PcdIsServerPlatform|TRUE
   # [board]
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdBoardName|L"SD3-12"
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdBoardVersion|L"1.1"

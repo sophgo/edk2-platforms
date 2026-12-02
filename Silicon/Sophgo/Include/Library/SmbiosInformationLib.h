@@ -69,11 +69,6 @@ FreeSmbiosData (
   SMBIOS_PARSED_DATA *ParsedData
 ) ;
 
-BOOLEAN
-IsServerProduct(
-    VOID
-  );
-
 EFI_STATUS
 EFIAPI
 GetBiosFmVersion(

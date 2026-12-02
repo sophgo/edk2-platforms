@@ -468,7 +468,7 @@
   gSophgoTokenSpaceGuid.PcdRtcI2cBusNum0|0
   gSophgoTokenSpaceGuid.PcdRtcI2cBusNum1|1
   gSophgoTokenSpaceGuid.PcdServerNamePrefix|L"SR"
-  gSophgoTokenSpaceGuid.PcdIsServerPlatform|$(IS_SERVER_PLATFORM)
+  gSophgoTokenSpaceGuid.PcdBmcConfigSupported|FALSE
   gSophgoTokenSpaceGuid.PcdMcuExistence|FALSE
 
 [PcdsFixedAtBuild.common]
@@ -523,54 +523,6 @@
   gSophgoSG2042PlatformPkgTokenSpaceGuid.PcdMangoSocket0Pci1Link1Region4Size|0x200000000
 
 [PcdsFixedAtBuild.common]
-!if $(IS_SERVER_PLATFORM) == TRUE
-  # Socket1
-  gSophgoSG2042PlatformPkgTokenSpaceGuid.PcdMangoSocket1Pci0Link0CfgBase|0xF060000000
-  gSophgoSG2042PlatformPkgTokenSpaceGuid.PcdMangoSocket1Pci0Link1CfgBase|0xF060800000
-  gSophgoSG2042PlatformPkgTokenSpaceGuid.PcdMangoSocket1Pci1Link0CfgBase|0xF062000000
-  gSophgoSG2042PlatformPkgTokenSpaceGuid.PcdMangoSocket1Pci1Link1CfgBase|0xF062800000
-
-  gSophgoSG2042PlatformPkgTokenSpaceGuid.PcdMangoSocket1Pci0Slv0CfgBase|0xC000000000
-  gSophgoSG2042PlatformPkgTokenSpaceGuid.PcdMangoSocket1Pci0Slv1CfgBase|0xC400000000
-  gSophgoSG2042PlatformPkgTokenSpaceGuid.PcdMangoSocket1Pci1Slv0CfgBase|0xC800000000
-  gSophgoSG2042PlatformPkgTokenSpaceGuid.PcdMangoSocket1Pci1Slv1CfgBase|0xCc00000000
-
-  gSophgoSG2042PlatformPkgTokenSpaceGuid.PcdMangoSocket1Pci0Link0Region1BaseAddress|0x0
-  gSophgoSG2042PlatformPkgTokenSpaceGuid.PcdMangoSocket1Pci0Link0Region1Size|0x100
-  gSophgoSG2042PlatformPkgTokenSpaceGuid.PcdMangoSocket1Pci0Link0Region2BaseAddress|0xC0000000
-  gSophgoSG2042PlatformPkgTokenSpaceGuid.PcdMangoSocket1Pci0Link0Region2Size|0x400000
-  gSophgoSG2042PlatformPkgTokenSpaceGuid.PcdMangoSocket1Pci0Link0Region3BaseAddress|0xE0000000
-  gSophgoSG2042PlatformPkgTokenSpaceGuid.PcdMangoSocket1Pci0Link0Region3Size|0x20000000
-  gSophgoSG2042PlatformPkgTokenSpaceGuid.PcdMangoSocket1Pci0Link0Region4BaseAddress|0xC200000000
-  gSophgoSG2042PlatformPkgTokenSpaceGuid.PcdMangoSocket1Pci0Link0Region4Size|0x200000000
-
-  gSophgoSG2042PlatformPkgTokenSpaceGuid.PcdMangoSocket1Pci0Link1Region1BaseAddress|0x0
-  gSophgoSG2042PlatformPkgTokenSpaceGuid.PcdMangoSocket1Pci0Link1Region1Size|0x100
-  gSophgoSG2042PlatformPkgTokenSpaceGuid.PcdMangoSocket1Pci0Link1Region2BaseAddress|0xC0000000
-  gSophgoSG2042PlatformPkgTokenSpaceGuid.PcdMangoSocket1Pci0Link1Region2Size|0x400000
-  gSophgoSG2042PlatformPkgTokenSpaceGuid.PcdMangoSocket1Pci0Link1Region3BaseAddress|0xE0000000
-  gSophgoSG2042PlatformPkgTokenSpaceGuid.PcdMangoSocket1Pci0Link1Region3Size|0x20000000
-  gSophgoSG2042PlatformPkgTokenSpaceGuid.PcdMangoSocket1Pci0Link1Region4BaseAddress|0xC600000000
-  gSophgoSG2042PlatformPkgTokenSpaceGuid.PcdMangoSocket1Pci0Link1Region4Size|0x200000000
-
-  gSophgoSG2042PlatformPkgTokenSpaceGuid.PcdMangoSocket1Pci1Link0Region1BaseAddress|0x0
-  gSophgoSG2042PlatformPkgTokenSpaceGuid.PcdMangoSocket1Pci1Link0Region1Size|0x100
-  gSophgoSG2042PlatformPkgTokenSpaceGuid.PcdMangoSocket1Pci1Link0Region2BaseAddress|0xC0000000
-  gSophgoSG2042PlatformPkgTokenSpaceGuid.PcdMangoSocket1Pci1Link0Region2Size|0x400000
-  gSophgoSG2042PlatformPkgTokenSpaceGuid.PcdMangoSocket1Pci1Link0Region3BaseAddress|0xE0000000
-  gSophgoSG2042PlatformPkgTokenSpaceGuid.PcdMangoSocket1Pci1Link0Region3Size|0x20000000
-  gSophgoSG2042PlatformPkgTokenSpaceGuid.PcdMangoSocket1Pci1Link0Region4BaseAddress|0xCA00000000
-  gSophgoSG2042PlatformPkgTokenSpaceGuid.PcdMangoSocket1Pci1Link0Region4Size|0x200000000
-
-  gSophgoSG2042PlatformPkgTokenSpaceGuid.PcdMangoSocket1Pci1Link1Region1BaseAddress|0x0
-  gSophgoSG2042PlatformPkgTokenSpaceGuid.PcdMangoSocket1Pci1Link1Region1Size|0x100
-  gSophgoSG2042PlatformPkgTokenSpaceGuid.PcdMangoSocket1Pci1Link1Region2BaseAddress|0xC0000000
-  gSophgoSG2042PlatformPkgTokenSpaceGuid.PcdMangoSocket1Pci1Link1Region2Size|0x400000
-  gSophgoSG2042PlatformPkgTokenSpaceGuid.PcdMangoSocket1Pci1Link1Region3BaseAddress|0xE0000000
-  gSophgoSG2042PlatformPkgTokenSpaceGuid.PcdMangoSocket1Pci1Link1Region3Size|0x20000000
-  gSophgoSG2042PlatformPkgTokenSpaceGuid.PcdMangoSocket1Pci1Link1Region4BaseAddress|0xCE00000000
-  gSophgoSG2042PlatformPkgTokenSpaceGuid.PcdMangoSocket1Pci1Link1Region4Size|0x200000000
-!endif
 
 
   gSophgoTokenSpaceGuid.PcdSDIOTransmissionClockFrequency|25000000
@@ -936,17 +888,3 @@
   Silicon/Sophgo/Drivers/PasswordConfigDxe/PasswordConfigUiDxe.inf
   Silicon/Sophgo/Drivers/DebugConfigDxe/DebugConfigDxe.inf
 
-  #
-  # ACPI Support
-  #
-!if $(ACPI_ENABLE) == TRUE
-  MdeModulePkg/Universal/Acpi/AcpiTableDxe/AcpiTableDxe.inf
-!if $(IS_SERVER_PLATFORM) == TRUE
-  Silicon/Sophgo/SG2042Pkg/Drivers/AcpiPlatformServerDxe/AcpiPlatformServerDxe.inf
-  Silicon/Sophgo/SG2042Pkg/AcpiTables/SRA1-20/SRA1-20-AcpiTables.inf
-!else
-  Silicon/Sophgo/SG2042Pkg/Drivers/AcpiPlatformDxe/AcpiPlatformDxe.inf
-  Silicon/Sophgo/SG2042Pkg/AcpiTables/SG2042-EVB/SG2042-EVB-AcpiTables.inf
-!endif
-  MdeModulePkg/Universal/Acpi/BootGraphicsResourceTableDxe/BootGraphicsResourceTableDxe.inf
-!endif

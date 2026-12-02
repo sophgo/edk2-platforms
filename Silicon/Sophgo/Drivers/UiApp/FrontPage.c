@@ -1222,15 +1222,12 @@ InitializeUserInterface (
   EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL  *SimpleTextOut;
   UINTN                            BootTextColumn;
   UINTN                            BootTextRow;
-  BOOLEAN                          IsServerBoard;
 
   ParsedData = AllocSmbiosData ();
   if (ParsedData == NULL) {
     DEBUG((DEBUG_ERROR, "%a :Failed to alloc smbios data\n", __func__));
     return EFI_OUT_OF_RESOURCES;
   }
-
-  IsServerBoard = IsServerProduct();
 
   if (!mModeInitialized) {
     Status = gBS->HandleProtocol (
@@ -1281,7 +1278,11 @@ InitializeUserInterface (
 
   InitializeStringSupport ();
   InitializePasswordToggleVariable ();
-  PassWordToggleData.IsEvb = IsServerBoard ? 0 : 1;
+  //
+  // IsEvb also gates the BMC Config entry on the front page.  Hide it when
+  // the platform build does not include a BMC configuration driver.
+  //
+  PassWordToggleData.IsEvb = FixedPcdGetBool (PcdBmcConfigSupported) ? 0 : 1;
   Status = gRT->SetVariable (
 		  EFI_PASSWORD_TOGGLE_VARIABLE_NAME,
                   &gEfiSophgoGlobalVariableGuid,

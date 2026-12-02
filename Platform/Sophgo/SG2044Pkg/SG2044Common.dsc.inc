@@ -577,6 +577,7 @@
   gEfiMdeModulePkgTokenSpaceGuid.PcdSerialClockRate|500000000
   gEfiMdeModulePkgTokenSpaceGuid.PcdSerialBaudRate|115200
   gSophgoTokenSpaceGuid.PcdServerNamePrefix|L"SR"
+  gSophgoTokenSpaceGuid.PcdBmcConfigSupported|$(BMC_ENABLE)
   gEfiMdeModulePkgTokenSpaceGuid.PcdPeiCoreMaxPeiStackSize|0x10000
   gEfiMdeModulePkgTokenSpaceGuid.PcdMigrateTemporaryRamFirmwareVolumes|TRUE
 

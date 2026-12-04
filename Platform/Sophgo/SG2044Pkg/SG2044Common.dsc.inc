@@ -409,6 +409,11 @@
   gEfiMdeModulePkgTokenSpaceGuid.PcdInstallAcpiSdtProtocol|TRUE
 
 [PcdsFeatureFlag.common]
+  #
+  # No legacy USB: RISC-V has no real mode, 8042 or SMI, so tell the USB
+  # host controller drivers to switch off any chipset legacy emulation.
+  #
+  gEfiMdeModulePkgTokenSpaceGuid.PcdTurnOffUsbLegacySupport|TRUE
   ## Indicates if S3 performance data will be supported in ACPI FPDT table.
   #   TRUE  - S3 performance data will be supported in ACPI FPDT table.
   #   FALSE - S3 performance data will not be supported in ACPI FPDT table.

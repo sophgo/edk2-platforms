@@ -33,6 +33,7 @@ typedef struct {
   CHAR16 *SystemSerialNumber;
   CHAR16 *BaseboardManufacturer;
   CHAR16 *BaseboardProductName;
+  CHAR16 *BaseboardVersion;
   CHAR16 *ChassisManufacturer;
   CHAR16 *ProcessorVersion;
   UINT16 ProcessorCurrentSpeed;

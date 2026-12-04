@@ -173,7 +173,7 @@ FillInformationData (
   InformationData->MemoryRank = ParsedData->MemoryRank;
   InformationData->ExtendSize = ParsedData->ExtendSize / 1024;
   StrCpyS(InformationData->BoardProductName, MAX_LENGTH, ParsedData->BaseboardProductName);
-  StrCpyS(InformationData->BoardVersion, MAX_LENGTH, ParsedData->BaseboardManufacturer);
+  StrCpyS(InformationData->BoardVersion, MAX_LENGTH, ParsedData->BaseboardVersion);
   StrCpyS(InformationData->ProductName, MAX_LENGTH, ParsedData->SystemProductName);
   StrCpyS(InformationData->ProductVersion, MAX_LENGTH, ParsedData->SystemVersion);
   StrCpyS(InformationData->Manufacturer, MAX_LENGTH, ParsedData->SystemManufacturer);

@@ -114,6 +114,7 @@ AllocSmbiosData (
         SMBIOS_TABLE_TYPE2 *Type2 = (SMBIOS_TABLE_TYPE2 *)Record;
         ExtractString((CHAR8 *)((UINT8 *)Type2 + Type2->Hdr.Length), Type2->Manufacturer, &ParsedData->BaseboardManufacturer);
         ExtractString((CHAR8 *)((UINT8 *)Type2 + Type2->Hdr.Length), Type2->ProductName, &ParsedData->BaseboardProductName);
+        ExtractString((CHAR8 *)((UINT8 *)Type2 + Type2->Hdr.Length), Type2->Version, &ParsedData->BaseboardVersion);
         break;
       }
 
@@ -268,6 +269,9 @@ FreeSmbiosData (
 
   if (ParsedData->BaseboardProductName != NULL)
     FreePool(ParsedData->BaseboardProductName);
+
+  if (ParsedData->BaseboardVersion != NULL)
+    FreePool(ParsedData->BaseboardVersion);
 
   if (ParsedData->ChassisManufacturer != NULL)
     FreePool(ParsedData->ChassisManufacturer);

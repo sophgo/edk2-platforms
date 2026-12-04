@@ -116,7 +116,7 @@ STATIC SMBIOS_TABLE_TYPE0  mSmbiosType0 = {
   1,                                   // Vendor
   2,                                   // BiosVersion (patched from PcdBiosVersionString)
   0x0000,                              // BiosSegment: UEFI has no real-mode entry point
-  3,                                   // BiosReleaseDate (__DATE__)
+  3,                                   // BiosReleaseDate (patched from PcdBiosReleaseDateString)
   0xFF,                                // BiosSize: unknown, see ExtendedBiosSize
   {                                    // BiosCharacteristics
     0,                                 // Reserved                          :2
@@ -379,7 +379,7 @@ STATIC SMBIOS_TABLE_TYPE32  mSmbiosType32 = {
 STATIC CHAR8 CONST *mSmbiosType0Strings[] = {
   "SOPHGO",
   "3.1.0",                             // patched from PcdBiosVersionString
-  __DATE__,
+  "00/00/0000",                        // patched from PcdBiosReleaseDateString
   NULL
 };
 
@@ -793,7 +793,9 @@ SmbiosPlatformDriverEntryPoint (
   EFI_STATUS          Status;
   EFI_SMBIOS_PROTOCOL *Smbios;
   CHAR16              *BiosVersion;
+  CHAR16              *ReleaseDate;
   CHAR8               *AsciiVersion;
+  CHAR8               *AsciiDate;
   UINTN               VersionLen;
   UINT32              VendorId32;
 
@@ -812,6 +814,22 @@ SmbiosPlatformDriverEntryPoint (
     if (AsciiVersion != NULL) {
       UnicodeStrToAsciiStrS (BiosVersion, AsciiVersion, VersionLen + 1);
       mSmbiosType0Strings[1] = AsciiVersion;
+    }
+  }
+
+  //
+  // Type 0 BIOS release date from the PCD, in the mm/dd/yyyy form the SMBIOS
+  // specification requires. __DATE__ used to be reported here, which is the
+  // compile date: with SOURCE_DATE_EPOCH pinned for reproducible builds it
+  // showed a fixed date unrelated to the release.
+  //
+  ReleaseDate = (CHAR16 *)PcdGetPtr (PcdBiosReleaseDateString);
+  if ((ReleaseDate != NULL) && (ReleaseDate[0] != L'\0')) {
+    VersionLen   = StrLen (ReleaseDate);
+    AsciiDate    = AllocatePool (VersionLen + 1);
+    if (AsciiDate != NULL) {
+      UnicodeStrToAsciiStrS (ReleaseDate, AsciiDate, VersionLen + 1);
+      mSmbiosType0Strings[2] = AsciiDate;
     }
   }
 

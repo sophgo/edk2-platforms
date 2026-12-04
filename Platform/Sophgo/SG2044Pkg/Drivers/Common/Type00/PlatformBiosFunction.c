@@ -23,9 +23,8 @@ SMBIOS_PLATFORM_DXE_TABLE_FUNCTION (PlatformBios) {
   STR_TOKEN_INFO      *InputStrToken;
   SMBIOS_TABLE_TYPE0  *Type0Record;
   SMBIOS_TABLE_TYPE0  *InputData;
-  CHAR16               UnicodeStrDate[SMBIOS_UNICODE_STRING_MAX_LENGTH];
   CHAR16              *BiosVersion;
-  CONST CHAR8         *ReleaseDate = __DATE__;
+  CHAR16              *ReleaseDate;
 
   InputData     = (SMBIOS_TABLE_TYPE0 *)RecordData;
   InputStrToken = (STR_TOKEN_INFO *)StrToken;
@@ -37,6 +36,14 @@ SMBIOS_PLATFORM_DXE_TABLE_FUNCTION (PlatformBios) {
   // value from this SMBIOS Type0 record, so both stay in sync from one source.
   //
   BiosVersion = (CHAR16 *)PcdGetPtr (PcdBiosVersionString);
+
+  //
+  // BIOS Release Date comes from PcdBiosReleaseDateString, in the mm/dd/yyyy
+  // form the SMBIOS specification requires. It used to be __DATE__, which is
+  // the compile date: with SOURCE_DATE_EPOCH pinned for reproducible builds it
+  // reported a fixed date unrelated to the release.
+  //
+  ReleaseDate = (CHAR16 *)PcdGetPtr (PcdBiosReleaseDateString);
 
   while (InputData->Hdr.Type != NULL_TERMINATED_TYPE) {
     Status = SmbiosPlatformDxeSaveHiiDefaultString (InputStrToken);
@@ -50,8 +57,11 @@ SMBIOS_PLATFORM_DXE_TABLE_FUNCTION (PlatformBios) {
       HiiSetString (mSmbiosPlatformDxeHiiHandle, InputStrToken->TokenArray[1], BiosVersion, NULL);
     }
 
-    AsciiStrToUnicodeStrS (ReleaseDate, UnicodeStrDate, SMBIOS_UNICODE_STRING_MAX_LENGTH);
-    HiiSetString (mSmbiosPlatformDxeHiiHandle, InputStrToken->TokenArray[2], UnicodeStrDate, NULL);
+    if ((ReleaseDate == NULL) || (ReleaseDate[0] == L'\0')) {
+      HiiSetString (mSmbiosPlatformDxeHiiHandle, InputStrToken->TokenArray[2], L"00/00/0000", NULL);
+    } else {
+      HiiSetString (mSmbiosPlatformDxeHiiHandle, InputStrToken->TokenArray[2], ReleaseDate, NULL);
+    }
     HiiSetString (mSmbiosPlatformDxeHiiHandle, InputStrToken->TokenArray[0], L"SOPHGO", NULL);
 
     InputData->BiosSize = 0xFF;

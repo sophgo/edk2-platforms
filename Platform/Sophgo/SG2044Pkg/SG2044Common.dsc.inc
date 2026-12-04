@@ -648,6 +648,9 @@
   # BIOS Version shown in SMBIOS Type0 and the Setup Information page.
   # Bump this manually on release (keep in sync with the pack -o 0x0 version).
   gSophgoTokenSpaceGuid.PcdBiosVersionString|L"3.1.0"
+  # BIOS Release Date shown in SMBIOS Type0, mm/dd/yyyy as the spec requires.
+  # Bump this with the release note heading.
+  gSophgoTokenSpaceGuid.PcdBiosReleaseDateString|L"12/03/2026"
   # [DDR]
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdDdrType|L"LPDDR5x"
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdDdrRate|8533000000

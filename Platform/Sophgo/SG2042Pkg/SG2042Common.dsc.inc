@@ -389,6 +389,9 @@
 !endif
 
   gSophgoTokenSpaceGuid.PcdBiosVersionString|L"3.1.0"
+  # BIOS Release Date shown in SMBIOS Type0, mm/dd/yyyy as the spec requires.
+  # Bump this with the release note heading.
+  gSophgoTokenSpaceGuid.PcdBiosReleaseDateString|L"12/03/2026"
   gSophgoTokenSpaceGuid.PcdSmbiosBoardType|0
   gSophgoTokenSpaceGuid.PcdSmbiosHartCount|64
 

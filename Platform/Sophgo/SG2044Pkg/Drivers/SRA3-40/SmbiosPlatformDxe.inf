@@ -85,6 +85,7 @@
 
 [Pcd]
   gSophgoTokenSpaceGuid.PcdBiosVersionString
+  gSophgoTokenSpaceGuid.PcdBiosReleaseDateString
   gSophgoTokenSpaceGuid.PcdMisa
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdCpuCount

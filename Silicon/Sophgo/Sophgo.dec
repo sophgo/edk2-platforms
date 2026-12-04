@@ -84,6 +84,7 @@
   gSophgoTokenSpaceGuid.PcdI2cControllerCount|0|UINT32|0x00001025
   gSophgoTokenSpaceGuid.PcdI2cBaseAddresses|{0}|UINT64[]|0x00001026
   gSophgoTokenSpaceGuid.PcdBiosVersionString|L"1.0"|VOID*|0x00001027
+  gSophgoTokenSpaceGuid.PcdBiosReleaseDateString|L"00/00/0000"|VOID*|0x00001039
   gSophgoTokenSpaceGuid.PcdEfuseBase|{0}|UINT64[]|0x00001028
   gSophgoTokenSpaceGuid.PcdGpioBaseAddresses|{0}|UINT64[]|0x00001029
   gSophgoTokenSpaceGuid.PcdGpioControllerCount|0|UINT32|0x0000102A

@@ -36,7 +36,7 @@ SMBIOS_PLATFORM_DXE_TABLE_DATA (SMBIOS_TABLE_TYPE0, PlatformBios) = {
       0,                                    // BiosShadowingAllowed              :1
       0,                                    // VlVesaIsSupported                 :1
       0,                                    // EscdSupportIsAvailable            :1
-      0,                                    // BootFromCdIsSupported             :1
+      1,                                    // BootFromCdIsSupported             :1
       1,                                    // SelectableBootIsSupported         :1
       0,                                    // RomBiosIsSocketed                 :1
       0,                                    // BootFromPcmciaIsSupported         :1

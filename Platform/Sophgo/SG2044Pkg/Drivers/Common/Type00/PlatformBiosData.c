@@ -56,7 +56,7 @@ SMBIOS_PLATFORM_DXE_TABLE_DATA (SMBIOS_TABLE_TYPE0, PlatformBios) = {
       0                                     // ReservedForVendor                 :3
     },
     {
-      0x3,                                  // BIOSCharacteristicsExtensionBytes[0]
+      0x1,                                  // BIOSCharacteristicsExtensionBytes[0]: ACPI supported; no legacy USB
       0x8,                                  // BIOSCharacteristicsExtensionBytes[1]
     },
     0xFF,                                   // UINT8                     SystemBiosMajorRelease

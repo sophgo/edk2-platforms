@@ -153,7 +153,7 @@ STATIC SMBIOS_TABLE_TYPE0  mSmbiosType0 = {
     0                                  // ReservedForVendor                 :3
   },
   {
-    0x03,                              // ACPI + USB legacy
+    0x01,                              // ACPI only: RISC-V has no legacy USB path
     0x08                               // UEFI (no "targeted content distribution")
   },
   0xFF,                                // SystemBiosMajorRelease

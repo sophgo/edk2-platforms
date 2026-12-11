@@ -373,7 +373,8 @@ MangoPcieHostBridgeLibConstructor (
   UINT32  NoBarNbits;
   UINT8   PcieEnableMask;
 
-  VendorId = 0x17CD;
+  // Keep the root-port identity consistent with the ACPI _DSD vendor-id.
+  VendorId = 0x1E30;
   DeviceId = 0x2042;
 
   //

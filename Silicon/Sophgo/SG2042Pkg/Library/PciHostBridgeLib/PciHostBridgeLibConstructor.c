@@ -373,7 +373,9 @@ MangoPcieHostBridgeLibConstructor (
   UINT32  NoBarNbits;
   UINT8   PcieEnableMask;
 
-  VendorId = 0x17CD;
+  // Override the root port's default Vendor ID to match ACPI _DSD
+  // "vendor-id", keeping UEFI PCI enumeration consistent with the OS view.
+  VendorId = 0x1E30;
   DeviceId = 0x2042;
 
   //

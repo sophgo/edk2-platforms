@@ -142,6 +142,11 @@ INF  MdeModulePkg/Bus/Pci/PciBusDxe/PciBusDxe.inf
 INF  MdeModulePkg/Bus/Pci/PciHostBridgeDxe/PciHostBridgeDxe.inf
 
 #
+# AST2600 BMC KCS-over-PCIe channel + PCIe topology snapshot
+#
+INF  Silicon/Sophgo/SG2042Pkg/Drivers/PcieTopologyDxe/PcieTopologyDxe.inf
+
+#
 # NVMe Support
 #
 INF  MdeModulePkg/Bus/Pci/NvmExpressDxe/NvmExpressDxe.inf

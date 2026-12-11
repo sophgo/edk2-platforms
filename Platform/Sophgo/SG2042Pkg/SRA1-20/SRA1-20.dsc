@@ -101,5 +101,13 @@
   Silicon/Sophgo/SG2042Pkg/Drivers/AcpiPlatformServerDxe/AcpiPlatformServerDxe.inf
   MdeModulePkg/Universal/Acpi/BootGraphicsResourceTableDxe/BootGraphicsResourceTableDxe.inf
   Silicon/Sophgo/SG2042Pkg/AcpiTables/SRA1-20/SRA1-20-AcpiTables.inf
+
+  #
+  # AST2600 BMC KCS-over-PCIe channel + PCIe topology snapshot
+  #
+  Silicon/Sophgo/SG2042Pkg/Drivers/PcieTopologyDxe/PcieTopologyDxe.inf {
+    <LibraryClasses>
+      PcieKcsLib|Silicon/Sophgo/SG2042Pkg/Library/PcieKcsLib/PcieKcsLib.inf
+  }
 !endif
 

@@ -1,0 +1,41 @@
+## @file
+#  PCIe topology snapshot reporter over KCS-over-PCIe (AST2600 BMC).
+#
+#  Copyright (c) 2026, SOPHGO Technologies Inc. All rights reserved.
+#  SPDX-License-Identifier: BSD-2-Clause-Patent
+##
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = PcieTopologyDxe
+  FILE_GUID                      = 7A9C2E10-4B6D-4F81-8A35-0B12D3E50002
+  MODULE_TYPE                    = DXE_DRIVER
+  VERSION_STRING                 = 1.0
+  ENTRY_POINT                    = PcieTopologyDxeDriverEntryPoint
+
+[Sources]
+  PcieTopologyCollect.c
+  PcieTopologyDxe.c
+  PcieTopologySend.c
+  PcieTopologySerialize.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  Silicon/Sophgo/SG2042Pkg/SG2042Pkg.dec
+
+[LibraryClasses]
+  BaseLib
+  BaseMemoryLib
+  DebugLib
+  MemoryAllocationLib
+  PcieKcsLib
+  UefiBootServicesTableLib
+  UefiDriverEntryPoint
+  UefiLib
+  UefiRuntimeServicesTableLib
+
+[Protocols]
+  gEfiPciIoProtocolGuid   ## CONSUMES
+
+[Depex]
+  TRUE

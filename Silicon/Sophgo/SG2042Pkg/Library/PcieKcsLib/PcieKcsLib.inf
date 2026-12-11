@@ -1,0 +1,32 @@
+## @file
+#  KCS-over-PCIe transport library for the AST2600 BMC.
+#
+#  Copyright (c) 2026, SOPHGO Technologies Inc. All rights reserved.
+#  SPDX-License-Identifier: BSD-2-Clause-Patent
+##
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = PcieKcsLib
+  FILE_GUID                      = E1B6C4A0-0F4D-4B2E-9C83-2A5D7F001001
+  MODULE_TYPE                    = BASE
+  VERSION_STRING                 = 1.0
+  LIBRARY_CLASS                  = PcieKcsLib|DXE_DRIVER
+
+[Sources]
+  PcieKcsLib.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  Silicon/Sophgo/SG2042Pkg/SG2042Pkg.dec
+
+[LibraryClasses]
+  BaseLib
+  BaseMemoryLib
+  DebugLib
+  MemoryAllocationLib
+  PrintLib
+  UefiBootServicesTableLib
+
+[Protocols]
+  gEfiPciIoProtocolGuid   ## CONSUMES

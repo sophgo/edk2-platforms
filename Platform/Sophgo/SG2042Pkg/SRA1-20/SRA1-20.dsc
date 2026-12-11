@@ -29,6 +29,12 @@
 
 
 !include Platform/Sophgo/SG2042Pkg/SG2042Common.dsc.inc
+
+[LibraryClasses]
+  ManageabilityTransportHelperLib|ManageabilityPkg/Library/BaseManageabilityTransportHelperLib/BaseManageabilityTransportHelper.inf
+  ManageabilityTransportLib|Silicon/Sophgo/Library/Ast2600ManageabilityTransportPcieKcsLib/Dxe/DxeManageabilityTransportPcieKcs.inf
+  IpmiLib|MdeModulePkg/Library/DxeIpmiLibIpmiProtocol/DxeIpmiLibIpmiProtocol.inf
+
 ################################################################################
 #
 # PCDs that differ per board.
@@ -102,4 +108,7 @@
   MdeModulePkg/Universal/Acpi/BootGraphicsResourceTableDxe/BootGraphicsResourceTableDxe.inf
   Silicon/Sophgo/SG2042Pkg/AcpiTables/SRA1-20/SRA1-20-AcpiTables.inf
 !endif
+
+  ManageabilityPkg/Universal/IpmiProtocol/Dxe/IpmiProtocolDxe.inf
+  Silicon/Sophgo/Drivers/PcieTopologyDxe/PcieTopologyDxe.inf
 

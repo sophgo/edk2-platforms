@@ -1,0 +1,3 @@
+
+#string STR_MODULE_ABSTRACT     #language en-US "AST2600 PCIe KCS manageability transport"
+#string STR_MODULE_DESCRIPTION  #language en-US "DXE IPMI transport using the AST2600 PCIe KCS register window."

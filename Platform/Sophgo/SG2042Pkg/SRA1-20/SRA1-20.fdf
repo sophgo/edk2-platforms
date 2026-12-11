@@ -141,6 +141,9 @@ INF  Silicon/Sophgo/Drivers/PciOpRomPolicyDxe/PciOpRomPolicyDxe.inf
 INF  MdeModulePkg/Bus/Pci/PciBusDxe/PciBusDxe.inf
 INF  MdeModulePkg/Bus/Pci/PciHostBridgeDxe/PciHostBridgeDxe.inf
 
+INF  ManageabilityPkg/Universal/IpmiProtocol/Dxe/IpmiProtocolDxe.inf
+INF  Silicon/Sophgo/Drivers/PcieTopologyDxe/PcieTopologyDxe.inf
+
 #
 # NVMe Support
 #

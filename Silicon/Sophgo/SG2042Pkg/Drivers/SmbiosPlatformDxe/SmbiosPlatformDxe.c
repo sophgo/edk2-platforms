@@ -796,6 +796,8 @@ SmbiosPlatformDriverEntryPoint (
   CHAR16              *ReleaseDate;
   CHAR8               *AsciiVersion;
   CHAR8               *AsciiDate;
+  CHAR16              *BuildId;
+  CHAR16              FullVersion[64];
   UINTN               VersionLen;
   UINT32              VendorId32;
 
@@ -808,6 +810,22 @@ SmbiosPlatformDriverEntryPoint (
   // Type 0 BIOS version from the PCD.
   //
   BiosVersion = (CHAR16 *)PcdGetPtr (PcdBiosVersionString);
+  BuildId     = (CHAR16 *)PcdGetPtr (PcdBiosBuildIdString);
+
+  //
+  // A build identifier from the build system is reported as
+  // "<version>+<build id>", so that a release, a release candidate and a
+  // development build of one version can be told apart on the machine. It is
+  // the short hash of the commit being built: a release candidate and the
+  // release are built from one commit, and the tag name would differ.
+  //
+  if ((BiosVersion != NULL) && (BiosVersion[0] != L'\0') &&
+      (BuildId != NULL) && (BuildId[0] != L'\0'))
+  {
+    UnicodeSPrint (FullVersion, sizeof (FullVersion), L"%s+%s", BiosVersion, BuildId);
+    BiosVersion = FullVersion;
+  }
+
   if ((BiosVersion != NULL) && (BiosVersion[0] != L'\0')) {
     VersionLen   = StrLen (BiosVersion);
     AsciiVersion = AllocatePool (VersionLen + 1);

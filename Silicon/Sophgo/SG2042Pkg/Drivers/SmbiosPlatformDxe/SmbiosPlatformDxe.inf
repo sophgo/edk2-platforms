@@ -47,6 +47,7 @@
 [Pcd]
   gSophgoTokenSpaceGuid.PcdBiosVersionString
   gSophgoTokenSpaceGuid.PcdBiosReleaseDateString
+  gSophgoTokenSpaceGuid.PcdBiosBuildIdString
   gSophgoTokenSpaceGuid.PcdSmbiosBoardType
   gSophgoTokenSpaceGuid.PcdSmbiosHartCount
   gSophgoTokenSpaceGuid.PcdSmbiosSocketCount

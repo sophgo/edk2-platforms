@@ -50,6 +50,14 @@
   DEFINE BIOS_RELEASE_DATE        = 12/03/2026
 
   #
+  # Build identifier reported after the BIOS version in SMBIOS Type 0 as
+  # "<version>+<build id>". tools/envsetup.sh passes the short hash of the
+  # commit being built with -D; a bare "build" without envsetup leaves it
+  # empty and reports the version alone.
+  #
+  DEFINE BUILD_ID                 =
+
+  #
   # Use a dedicated native stack for handling emulation.
   #
   MAU_ON_PRIVATE_STACK           = NO
@@ -664,6 +672,8 @@
   # BIOS Release Date shown in SMBIOS Type0, mm/dd/yyyy as the spec requires.
   # Bump this with the release note heading.
   gSophgoTokenSpaceGuid.PcdBiosReleaseDateString|L"$(BIOS_RELEASE_DATE)"
+  # Appended to the BIOS version as "<version>+<build id>" when not empty.
+  gSophgoTokenSpaceGuid.PcdBiosBuildIdString|L"$(BUILD_ID)"
   # [DDR]
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdDdrType|L"LPDDR5x"
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdDdrRate|8533000000

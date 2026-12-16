@@ -25,6 +25,8 @@ SMBIOS_PLATFORM_DXE_TABLE_FUNCTION (PlatformBios) {
   SMBIOS_TABLE_TYPE0  *InputData;
   CHAR16              *BiosVersion;
   CHAR16              *ReleaseDate;
+  CHAR16              *BuildId;
+  CHAR16              FullVersion[64];
 
   InputData     = (SMBIOS_TABLE_TYPE0 *)RecordData;
   InputStrToken = (STR_TOKEN_INFO *)StrToken;
@@ -36,6 +38,21 @@ SMBIOS_PLATFORM_DXE_TABLE_FUNCTION (PlatformBios) {
   // value from this SMBIOS Type0 record, so both stay in sync from one source.
   //
   BiosVersion = (CHAR16 *)PcdGetPtr (PcdBiosVersionString);
+  BuildId     = (CHAR16 *)PcdGetPtr (PcdBiosBuildIdString);
+
+  //
+  // A build identifier from the build system is reported as
+  // "<version>+<build id>", so that a release, a release candidate and a
+  // development build of one version can be told apart on the machine. It is
+  // the short hash of the commit being built: a release candidate and the
+  // release are built from one commit, and the tag name would differ.
+  //
+  if ((BiosVersion != NULL) && (BiosVersion[0] != L'\0') &&
+      (BuildId != NULL) && (BuildId[0] != L'\0'))
+  {
+    UnicodeSPrint (FullVersion, sizeof (FullVersion), L"%s+%s", BiosVersion, BuildId);
+    BiosVersion = FullVersion;
+  }
 
   //
   // BIOS Release Date comes from PcdBiosReleaseDateString, in the mm/dd/yyyy

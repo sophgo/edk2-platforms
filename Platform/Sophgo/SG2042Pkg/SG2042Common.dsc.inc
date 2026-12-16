@@ -19,6 +19,14 @@
   DEFINE NETWORK_ISCSI_ENABLE     = FALSE
 
   #
+  # BIOS release date (mm/dd/yyyy) reported in SMBIOS Type 0. tools/envsetup.sh
+  # overrides it with -D from the newest release-note entry, which is also what
+  # seeds SOURCE_DATE_EPOCH; the value here only keeps a bare "build" without
+  # envsetup from compiling the literal "$(BIOS_RELEASE_DATE)".
+  #
+  DEFINE BIOS_RELEASE_DATE        = 12/03/2026
+
+  #
   # x64 Emulator tuning (in [Defines] so MAU_* fields land in the right section).
   #
   # Use a dedicated native stack for handling emulation.
@@ -396,7 +404,7 @@
   gSophgoTokenSpaceGuid.PcdBiosVersionString|L"3.1.0"
   # BIOS Release Date shown in SMBIOS Type0, mm/dd/yyyy as the spec requires.
   # Bump this with the release note heading.
-  gSophgoTokenSpaceGuid.PcdBiosReleaseDateString|L"12/03/2026"
+  gSophgoTokenSpaceGuid.PcdBiosReleaseDateString|L"$(BIOS_RELEASE_DATE)"
   gSophgoTokenSpaceGuid.PcdSmbiosBoardType|0
   gSophgoTokenSpaceGuid.PcdSmbiosHartCount|64
 

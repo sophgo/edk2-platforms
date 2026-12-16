@@ -24,7 +24,8 @@ STATIC CONST BOARD_SLOT  mSlotTable[] = {
   /* Domain, DevPath, PathLen, SlotNumber, SlotType, Designation, SlotDataBusWidth, DataBusWidth, PhysicalWidth */
   { 0, { 0x00 }, 1, 3, SlotTypePCIExpressGen5X4, "PCIE3A", SlotDataBusWidth4X, 4, SlotDataBusWidth4X, SlotLengthLong, SlotHeightFullHeight, 5, 0x04, 0x04, 0 },
   { 1, { 0x00 }, 1, 6, SlotTypePCIExpressGen5X4, "PCIE3B", SlotDataBusWidth4X, 4, SlotDataBusWidth4X, SlotLengthLong, SlotHeightFullHeight, 5, 0x04, 0x04, 0 },
-  { 2, { 0x00 }, 1, 1, SlotTypePCIExpressGen5X8, "PCIE1", SlotDataBusWidth8X, 8, SlotDataBusWidth8X, SlotLengthLong, SlotHeightFullHeight, 5, 0x04, 0x04, 0 },
+  { 2, { 0x00 }, 1, 1, SlotTypePCIExpressGen5X4, "PCIE1A", SlotDataBusWidth4X, 4, SlotDataBusWidth4X, SlotLengthLong, SlotHeightFullHeight, 5, 0x04, 0x04, 0 },
+  { 3, { 0x00 }, 1, 8, SlotTypePCIExpressGen5X4, "PCIE1B", SlotDataBusWidth4X, 4, SlotDataBusWidth4X, SlotLengthLong, SlotHeightFullHeight, 5, 0x04, 0x04, 0 },
   { 4, { 0x00 }, 1, 5, SlotTypeM2Socket3, "M.2_1", SlotDataBusWidth4X, 4, SlotDataBusWidth4X, SlotLengthUnknown, SlotHeightNone, 0, 0x04, 0x04, 0 },
   { 5, { 0x00 }, 1, 2, SlotTypePCIExpressGen5X4, "PCIE2", SlotDataBusWidth4X, 4, SlotDataBusWidth4X, SlotLengthLong, SlotHeightFullHeight, 5, 0x04, 0x04, 0 },
   { 6, { 0x00 }, 1, 4, SlotTypeOther, "MCIO1A", SlotDataBusWidth4X, 4, SlotDataBusWidth4X, SlotLengthUnknown, SlotHeightNone, 0, 0x04, 0x04, 0 },

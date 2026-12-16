@@ -4,7 +4,7 @@
 ## Register bases and windows are taken verbatim from the SG2044-PCIe-Memory-Mapping
 ## document (SRM31 tables). SRM31 enables domains 0,1,2,4,5,6,7,8.
 
-  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.NumOfControllers|8
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.NumOfControllers|9
 
   # ---- Controller 0 (domain 0) ----
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[0].Domain|0
@@ -84,7 +84,7 @@
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[1].Space64Start|0x4800000000
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[1].Space64End|0x4FFFFFFFFF
 
-  # ---- Controller 2 (domain 2) ----
+# ---- Controller 2 (domain 2) ----
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[2].Domain|2
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[2].Flag.Mem32Support|TRUE
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[2].Flag.Pmem32Support|FALSE
@@ -108,10 +108,10 @@
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[2].Pmem32.RangeSize|0
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[2].Mem32.CpuAddr|0x50000000
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[2].Mem32.PciAddr|0x50000000
-  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[2].Mem32.RangeSize|0x10000000
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[2].Mem32.RangeSize|0x8000000
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[2].Pmem64.CpuAddr|0x5400000000
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[2].Pmem64.PciAddr|0x5400000000
-  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[2].Pmem64.RangeSize|0x800000000
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[2].Pmem64.RangeSize|0x400000000
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[2].Mem64.CpuAddr|0
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[2].Mem64.PciAddr|0
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[2].Mem64.RangeSize|0
@@ -119,12 +119,12 @@
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[2].Io.PciAddr|0
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[2].Io.RangeSize|0x100000
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[2].Space32Start|0x50000000
-  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[2].Space32End|0x5FFFFFFF
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[2].Space32End|0x57FFFFFF
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[2].Space64Start|0x5000000000
-  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[2].Space64End|0x5FFFFFFFFF
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[2].Space64End|0x57FFFFFFFF
 
-  # ---- Controller 3 (domain 4) ----
-  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[3].Domain|4
+  # ---- Controller 3 (domain 3) ----
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[3].Domain|3
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[3].Flag.Mem32Support|TRUE
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[3].Flag.Pmem32Support|FALSE
   # 64bit non-prefetchable: set Mem64Support TRUE + fill Mem64.* to enable
@@ -134,36 +134,36 @@
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[3].Bus.RootBusBase|0
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[3].Bus.RootBusLimit|0xFF
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[3].Bus.RootBusTranslation|0
-  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[3].Reg.DbiBase|0x6C04400000
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[3].Reg.DbiBase|0x6C00C00000
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[3].Reg.DbiSize|0x1000
-  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[3].Reg.CtrBase|0x6C04780000
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[3].Reg.CtrBase|0x6C00F80000
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[3].Reg.CtrSize|0x1000
-  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[3].Reg.AtuBase|0x6C04700000
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[3].Reg.AtuBase|0x6C00F00000
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[3].Reg.AtuSize|0x4000
-  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[3].Reg.CfgBase|0x7800000000
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[3].Reg.CfgBase|0x5800000000
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[3].Reg.CfgSize|0x1000
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[3].Pmem32.CpuAddr|0
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[3].Pmem32.PciAddr|0
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[3].Pmem32.RangeSize|0
-  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[3].Mem32.CpuAddr|0x20000000
-  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[3].Mem32.PciAddr|0x20000000
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[3].Mem32.CpuAddr|0x58000000
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[3].Mem32.PciAddr|0x58000000
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[3].Mem32.RangeSize|0x8000000
-  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[3].Pmem64.CpuAddr|0x7900000000
-  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[3].Pmem64.PciAddr|0x7900000000
-  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[3].Pmem64.RangeSize|0x100000000
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[3].Pmem64.CpuAddr|0x5C00000000
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[3].Pmem64.PciAddr|0x5C00000000
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[3].Pmem64.RangeSize|0x400000000
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[3].Mem64.CpuAddr|0
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[3].Mem64.PciAddr|0
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[3].Mem64.RangeSize|0
-  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[3].Io.CpuAddr|0x7810000000
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[3].Io.CpuAddr|0x5810000000
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[3].Io.PciAddr|0
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[3].Io.RangeSize|0x100000
-  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[3].Space32Start|0x20000000
-  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[3].Space32End|0x27FFFFFF
-  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[3].Space64Start|0x7800000000
-  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[3].Space64End|0x79FFFFFFFF
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[3].Space32Start|0x58000000
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[3].Space32End|0x5FFFFFFF
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[3].Space64Start|0x5800000000
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[3].Space64End|0x5FFFFFFFFF
 
-  # ---- Controller 4 (domain 5) ----
-  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[4].Domain|5
+  # ---- Controller 4 (domain 4) ----
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[4].Domain|4
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[4].Flag.Mem32Support|TRUE
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[4].Flag.Pmem32Support|FALSE
   # 64bit non-prefetchable: set Mem64Support TRUE + fill Mem64.* to enable
@@ -173,36 +173,36 @@
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[4].Bus.RootBusBase|0
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[4].Bus.RootBusLimit|0xFF
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[4].Bus.RootBusTranslation|0
-  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[4].Reg.DbiBase|0x6C04800000
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[4].Reg.DbiBase|0x6C04400000
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[4].Reg.DbiSize|0x1000
-  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[4].Reg.CtrBase|0x6C04B80000
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[4].Reg.CtrBase|0x6C04780000
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[4].Reg.CtrSize|0x1000
-  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[4].Reg.AtuBase|0x6C04B00000
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[4].Reg.AtuBase|0x6C04700000
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[4].Reg.AtuSize|0x4000
-  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[4].Reg.CfgBase|0x7A00000000
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[4].Reg.CfgBase|0x7800000000
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[4].Reg.CfgSize|0x1000
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[4].Pmem32.CpuAddr|0
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[4].Pmem32.PciAddr|0
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[4].Pmem32.RangeSize|0
-  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[4].Mem32.CpuAddr|0x28000000
-  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[4].Mem32.PciAddr|0x28000000
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[4].Mem32.CpuAddr|0x20000000
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[4].Mem32.PciAddr|0x20000000
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[4].Mem32.RangeSize|0x8000000
-  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[4].Pmem64.CpuAddr|0x7B00000000
-  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[4].Pmem64.PciAddr|0x7B00000000
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[4].Pmem64.CpuAddr|0x7900000000
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[4].Pmem64.PciAddr|0x7900000000
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[4].Pmem64.RangeSize|0x100000000
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[4].Mem64.CpuAddr|0
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[4].Mem64.PciAddr|0
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[4].Mem64.RangeSize|0
-  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[4].Io.CpuAddr|0x7A10000000
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[4].Io.CpuAddr|0x7810000000
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[4].Io.PciAddr|0
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[4].Io.RangeSize|0x100000
-  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[4].Space32Start|0x28000000
-  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[4].Space32End|0x2FFFFFFF
-  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[4].Space64Start|0x7A00000000
-  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[4].Space64End|0x7BFFFFFFFF
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[4].Space32Start|0x20000000
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[4].Space32End|0x27FFFFFF
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[4].Space64Start|0x7800000000
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[4].Space64End|0x79FFFFFFFF
 
-  # ---- Controller 5 (domain 6) ----
-  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[5].Domain|6
+  # ---- Controller 5 (domain 5) ----
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[5].Domain|5
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[5].Flag.Mem32Support|TRUE
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[5].Flag.Pmem32Support|FALSE
   # 64bit non-prefetchable: set Mem64Support TRUE + fill Mem64.* to enable
@@ -212,36 +212,36 @@
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[5].Bus.RootBusBase|0
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[5].Bus.RootBusLimit|0xFF
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[5].Bus.RootBusTranslation|0
-  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[5].Reg.DbiBase|0x6C04000000
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[5].Reg.DbiBase|0x6C04800000
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[5].Reg.DbiSize|0x1000
-  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[5].Reg.CtrBase|0x6C040C0000
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[5].Reg.CtrBase|0x6C04B80000
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[5].Reg.CtrSize|0x1000
-  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[5].Reg.AtuBase|0x6C04300000
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[5].Reg.AtuBase|0x6C04B00000
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[5].Reg.AtuSize|0x4000
-  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[5].Reg.CfgBase|0x7C00000000
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[5].Reg.CfgBase|0x7A00000000
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[5].Reg.CfgSize|0x1000
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[5].Pmem32.CpuAddr|0
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[5].Pmem32.PciAddr|0
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[5].Pmem32.RangeSize|0
-  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[5].Mem32.CpuAddr|0x30000000
-  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[5].Mem32.PciAddr|0x30000000
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[5].Mem32.CpuAddr|0x28000000
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[5].Mem32.PciAddr|0x28000000
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[5].Mem32.RangeSize|0x8000000
-  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[5].Pmem64.CpuAddr|0x7D00000000
-  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[5].Pmem64.PciAddr|0x7D00000000
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[5].Pmem64.CpuAddr|0x7B00000000
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[5].Pmem64.PciAddr|0x7B00000000
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[5].Pmem64.RangeSize|0x100000000
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[5].Mem64.CpuAddr|0
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[5].Mem64.PciAddr|0
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[5].Mem64.RangeSize|0
-  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[5].Io.CpuAddr|0x7C10000000
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[5].Io.CpuAddr|0x7A10000000
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[5].Io.PciAddr|0
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[5].Io.RangeSize|0x100000
-  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[5].Space32Start|0x30000000
-  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[5].Space32End|0x37FFFFFF
-  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[5].Space64Start|0x7C00000000
-  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[5].Space64End|0x7DFFFFFFFF
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[5].Space32Start|0x28000000
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[5].Space32End|0x2FFFFFFF
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[5].Space64Start|0x7A00000000
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[5].Space64End|0x7BFFFFFFFF
 
-  # ---- Controller 6 (domain 7) ----
-  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[6].Domain|7
+  # ---- Controller 6 (domain 6) ----
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[6].Domain|6
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[6].Flag.Mem32Support|TRUE
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[6].Flag.Pmem32Support|FALSE
   # 64bit non-prefetchable: set Mem64Support TRUE + fill Mem64.* to enable
@@ -251,36 +251,36 @@
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[6].Bus.RootBusBase|0
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[6].Bus.RootBusLimit|0xFF
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[6].Bus.RootBusTranslation|0
-  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[6].Reg.DbiBase|0x6C04C00000
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[6].Reg.DbiBase|0x6C04000000
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[6].Reg.DbiSize|0x1000
-  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[6].Reg.CtrBase|0x6C04F80000
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[6].Reg.CtrBase|0x6C040C0000
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[6].Reg.CtrSize|0x1000
-  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[6].Reg.AtuBase|0x6C04F00000
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[6].Reg.AtuBase|0x6C04300000
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[6].Reg.AtuSize|0x4000
-  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[6].Reg.CfgBase|0x7E00000000
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[6].Reg.CfgBase|0x7C00000000
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[6].Reg.CfgSize|0x1000
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[6].Pmem32.CpuAddr|0
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[6].Pmem32.PciAddr|0
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[6].Pmem32.RangeSize|0
-  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[6].Mem32.CpuAddr|0x38000000
-  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[6].Mem32.PciAddr|0x38000000
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[6].Mem32.CpuAddr|0x30000000
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[6].Mem32.PciAddr|0x30000000
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[6].Mem32.RangeSize|0x8000000
-  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[6].Pmem64.CpuAddr|0x7F00000000
-  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[6].Pmem64.PciAddr|0x7F00000000
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[6].Pmem64.CpuAddr|0x7D00000000
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[6].Pmem64.PciAddr|0x7D00000000
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[6].Pmem64.RangeSize|0x100000000
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[6].Mem64.CpuAddr|0
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[6].Mem64.PciAddr|0
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[6].Mem64.RangeSize|0
-  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[6].Io.CpuAddr|0x7E10000000
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[6].Io.CpuAddr|0x7C10000000
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[6].Io.PciAddr|0
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[6].Io.RangeSize|0x100000
-  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[6].Space32Start|0x38000000
-  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[6].Space32End|0x3FFFFFFF
-  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[6].Space64Start|0x7E00000000
-  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[6].Space64End|0x7FFFFFFFFF
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[6].Space32Start|0x30000000
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[6].Space32End|0x37FFFFFF
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[6].Space64Start|0x7C00000000
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[6].Space64End|0x7DFFFFFFFF
 
-  # ---- Controller 7 (domain 8) ----
-  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[7].Domain|8
+  # ---- Controller 7 (domain 7) ----
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[7].Domain|7
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[7].Flag.Mem32Support|TRUE
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[7].Flag.Pmem32Support|FALSE
   # 64bit non-prefetchable: set Mem64Support TRUE + fill Mem64.* to enable
@@ -290,33 +290,72 @@
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[7].Bus.RootBusBase|0
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[7].Bus.RootBusLimit|0xFF
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[7].Bus.RootBusTranslation|0
-  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[7].Reg.DbiBase|0x6C08400000
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[7].Reg.DbiBase|0x6C04C00000
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[7].Reg.DbiSize|0x1000
-  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[7].Reg.CtrBase|0x6C08780000
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[7].Reg.CtrBase|0x6C04F80000
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[7].Reg.CtrSize|0x1000
-  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[7].Reg.AtuBase|0x6C08700000
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[7].Reg.AtuBase|0x6C04F00000
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[7].Reg.AtuSize|0x4000
-  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[7].Reg.CfgBase|0x6000000000
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[7].Reg.CfgBase|0x7E00000000
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[7].Reg.CfgSize|0x1000
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[7].Pmem32.CpuAddr|0
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[7].Pmem32.PciAddr|0
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[7].Pmem32.RangeSize|0
-  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[7].Mem32.CpuAddr|0x10000000
-  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[7].Mem32.PciAddr|0x10000000
-  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[7].Mem32.RangeSize|0x10000000
-  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[7].Pmem64.CpuAddr|0x6200000000
-  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[7].Pmem64.PciAddr|0x6200000000
-  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[7].Pmem64.RangeSize|0x400000000
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[7].Mem32.CpuAddr|0x38000000
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[7].Mem32.PciAddr|0x38000000
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[7].Mem32.RangeSize|0x8000000
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[7].Pmem64.CpuAddr|0x7F00000000
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[7].Pmem64.PciAddr|0x7F00000000
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[7].Pmem64.RangeSize|0x100000000
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[7].Mem64.CpuAddr|0
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[7].Mem64.PciAddr|0
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[7].Mem64.RangeSize|0
-  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[7].Io.CpuAddr|0x6010000000
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[7].Io.CpuAddr|0x7E10000000
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[7].Io.PciAddr|0
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[7].Io.RangeSize|0x100000
-  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[7].Space32Start|0x10000000
-  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[7].Space32End|0x1FFFFFFF
-  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[7].Space64Start|0x6000000000
-  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[7].Space64End|0x67FFFFFFFF
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[7].Space32Start|0x38000000
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[7].Space32End|0x3FFFFFFF
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[7].Space64Start|0x7E00000000
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[7].Space64End|0x7FFFFFFFFF
+
+  # ---- Controller 8 (domain 8) ----
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[8].Domain|8
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[8].Flag.Mem32Support|TRUE
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[8].Flag.Pmem32Support|FALSE
+  # 64bit non-prefetchable: set Mem64Support TRUE + fill Mem64.* to enable
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[8].Flag.Mem64Support|FALSE
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[8].Flag.Pmem64Support|TRUE
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[8].Flag.IoSupport|TRUE
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[8].Bus.RootBusBase|0
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[8].Bus.RootBusLimit|0xFF
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[8].Bus.RootBusTranslation|0
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[8].Reg.DbiBase|0x6C08400000
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[8].Reg.DbiSize|0x1000
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[8].Reg.CtrBase|0x6C08780000
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[8].Reg.CtrSize|0x1000
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[8].Reg.AtuBase|0x6C08700000
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[8].Reg.AtuSize|0x4000
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[8].Reg.CfgBase|0x6000000000
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[8].Reg.CfgSize|0x1000
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[8].Pmem32.CpuAddr|0
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[8].Pmem32.PciAddr|0
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[8].Pmem32.RangeSize|0
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[8].Mem32.CpuAddr|0x10000000
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[8].Mem32.PciAddr|0x10000000
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[8].Mem32.RangeSize|0x10000000
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[8].Pmem64.CpuAddr|0x6200000000
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[8].Pmem64.PciAddr|0x6200000000
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[8].Pmem64.RangeSize|0x400000000
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[8].Mem64.CpuAddr|0
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[8].Mem64.PciAddr|0
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[8].Mem64.RangeSize|0
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[8].Io.CpuAddr|0x6010000000
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[8].Io.PciAddr|0
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[8].Io.RangeSize|0x100000
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[8].Space32Start|0x10000000
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[8].Space32End|0x1FFFFFFF
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[8].Space64Start|0x6000000000
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[8].Space64End|0x67FFFFFFFF
 
   # ---- PcieInitPei bring-up data (PEI PHY/link training) ----
   # Per-controller CtrlInit: C2cId/WrapperId/PhyId locate the controller in
@@ -341,45 +380,51 @@
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[2].CtrlInit.WrapperId|1
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[2].CtrlInit.PhyId|0
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[2].CtrlInit.GenSpeed|5
-  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[2].CtrlInit.LaneCount|8
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[2].CtrlInit.LaneCount|4
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[2].CtrlInit.PerstGpio|0
-  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[3].CtrlInit.C2cId|1
-  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[3].CtrlInit.WrapperId|0
-  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[3].CtrlInit.PhyId|0
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[3].CtrlInit.C2cId|0
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[3].CtrlInit.WrapperId|1
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[3].CtrlInit.PhyId|1
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[3].CtrlInit.GenSpeed|5
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[3].CtrlInit.LaneCount|4
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[3].CtrlInit.PerstGpio|0
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[4].CtrlInit.C2cId|1
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[4].CtrlInit.WrapperId|0
-  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[4].CtrlInit.PhyId|1
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[4].CtrlInit.PhyId|0
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[4].CtrlInit.GenSpeed|5
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[4].CtrlInit.LaneCount|4
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[4].CtrlInit.PerstGpio|0
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[5].CtrlInit.C2cId|1
-  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[5].CtrlInit.WrapperId|1
-  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[5].CtrlInit.PhyId|0
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[5].CtrlInit.WrapperId|0
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[5].CtrlInit.PhyId|1
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[5].CtrlInit.GenSpeed|5
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[5].CtrlInit.LaneCount|4
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[5].CtrlInit.PerstGpio|0
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[6].CtrlInit.C2cId|1
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[6].CtrlInit.WrapperId|1
-  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[6].CtrlInit.PhyId|1
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[6].CtrlInit.PhyId|0
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[6].CtrlInit.GenSpeed|5
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[6].CtrlInit.LaneCount|4
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[6].CtrlInit.PerstGpio|0
-  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[7].CtrlInit.C2cId|2
-  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[7].CtrlInit.WrapperId|0
-  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[7].CtrlInit.PhyId|0
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[7].CtrlInit.C2cId|1
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[7].CtrlInit.WrapperId|1
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[7].CtrlInit.PhyId|1
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[7].CtrlInit.GenSpeed|5
-  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[7].CtrlInit.LaneCount|8
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[7].CtrlInit.LaneCount|4
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[7].CtrlInit.PerstGpio|0
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[8].CtrlInit.C2cId|2
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[8].CtrlInit.WrapperId|0
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[8].CtrlInit.PhyId|0
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[8].CtrlInit.GenSpeed|5
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[8].CtrlInit.LaneCount|8
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Controller[8].CtrlInit.PerstGpio|0
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.NumOfPhys|5
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Phy[0].C2cId|0
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Phy[0].WrapperId|0
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Phy[0].SerdesMode|1
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Phy[1].C2cId|0
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Phy[1].WrapperId|1
-  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Phy[1].SerdesMode|0
+  gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Phy[1].SerdesMode|1
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Phy[2].C2cId|1
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Phy[2].WrapperId|0
   gSophgoSG2044PlatformPkgTokenSpaceGuid.PcdPcieHostBridgeTable.Phy[2].SerdesMode|1

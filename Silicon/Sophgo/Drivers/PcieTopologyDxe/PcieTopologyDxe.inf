@@ -1,0 +1,35 @@
+[Defines]
+  INF_VERSION                    = 0x0001001B
+  BASE_NAME                      = PcieTopologyDxe
+  FILE_GUID                      = 7A9C2E10-4B6D-4F81-8A35-0B12D3E50002
+  MODULE_TYPE                    = DXE_DRIVER
+  VERSION_STRING                 = 1.0
+  ENTRY_POINT                    = PcieTopologyDxeDriverEntryPoint
+
+[Sources]
+  PcieTopology.h
+  PcieTopologyCollect.c
+  PcieTopologyDxe.c
+  PcieTopologySend.c
+  PcieTopologySerialize.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+
+[LibraryClasses]
+  BaseLib
+  BaseMemoryLib
+  DebugLib
+  IpmiLib
+  MemoryAllocationLib
+  UefiBootServicesTableLib
+  UefiDriverEntryPoint
+  UefiLib
+
+[Protocols]
+  gEfiPciIoProtocolGuid  ## CONSUMES
+  gIpmiProtocolGuid      ## CONSUMES
+
+[Depex]
+  gIpmiProtocolGuid

@@ -141,6 +141,11 @@ INF  Silicon/Sophgo/Drivers/PciOpRomPolicyDxe/PciOpRomPolicyDxe.inf
 INF  MdeModulePkg/Bus/Pci/PciBusDxe/PciBusDxe.inf
 INF  MdeModulePkg/Bus/Pci/PciHostBridgeDxe/PciHostBridgeDxe.inf
 
+!if $(BMC_ENABLE) == TRUE
+INF  ManageabilityPkg/Universal/IpmiProtocol/Dxe/IpmiProtocolDxe.inf
+INF  Silicon/Sophgo/Drivers/PcieTopologyDxe/PcieTopologyDxe.inf
+!endif
+
 #
 # NVMe Support
 #

@@ -24,11 +24,20 @@
   DEFINE RTC_VIRTUAL             = TRUE
   DEFINE FIRMWARE_MANAGER_ENABLE = FALSE
   DEFINE ACPI_ENABLE             = TRUE
+  DEFINE BMC_ENABLE              = TRUE
   SKUID_IDENTIFIER               = DEFAULT
   FLASH_DEFINITION               = Platform/Sophgo/SG2042Pkg/SRA1-20/SRA1-20.fdf
 
 
 !include Platform/Sophgo/SG2042Pkg/SG2042Common.dsc.inc
+
+[LibraryClasses]
+!if $(BMC_ENABLE) == TRUE
+  ManageabilityTransportHelperLib|ManageabilityPkg/Library/BaseManageabilityTransportHelperLib/BaseManageabilityTransportHelper.inf
+  ManageabilityTransportLib|Silicon/Sophgo/Library/SophgoManageabilityTransportPcieKcsLib/Dxe/DxeManageabilityTransportPcieKcs.inf
+  IpmiLib|MdeModulePkg/Library/DxeIpmiLibIpmiProtocol/DxeIpmiLibIpmiProtocol.inf
+!endif
+
 ################################################################################
 #
 # PCDs that differ per board.
@@ -101,5 +110,10 @@
   Silicon/Sophgo/SG2042Pkg/Drivers/AcpiPlatformServerDxe/AcpiPlatformServerDxe.inf
   MdeModulePkg/Universal/Acpi/BootGraphicsResourceTableDxe/BootGraphicsResourceTableDxe.inf
   Silicon/Sophgo/SG2042Pkg/AcpiTables/SRA1-20/SRA1-20-AcpiTables.inf
+!endif
+
+!if $(BMC_ENABLE) == TRUE
+  ManageabilityPkg/Universal/IpmiProtocol/Dxe/IpmiProtocolDxe.inf
+  Silicon/Sophgo/Drivers/PcieTopologyDxe/PcieTopologyDxe.inf
 !endif
 
